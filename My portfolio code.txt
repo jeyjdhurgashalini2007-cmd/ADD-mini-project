@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My RESUME</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Hero Section -->
+ <header class="hero">
+  <div class="hero-content">
+    <img src="My photo.jpeg" alt="My Photo" class="profile-pic">
+    <h1 id="intro-text">Hello, my name is <span>JEY J DHURGA SHALINI</span></h1>
+    <h2>I am a Web Developer</h2>
+    <a href="contactme.html" class="btn">Hire Me</a>
+    <div class="flex">
+      <a href="aboutme.html"><h5 class="nav">About Me</h5></a> 
+      <a href="myskills.html"><h5 class="nav">My Skills</h5></a>
+      <a href="myachievements.html"><h5 class="nav">My Achievements</h5></a>
+      <a href="contactme.html"><h5 class="nav">Contact Me</h5></a>
+    </div>
+  </div>
+</header>
+<script src="me.js"></script>
+<!-- Link your JS file -->
+  <!-- Footer -->
+  <footer>
+    <p class="footer-text">Created by JEY J DHURGA SHALINI</p>
+  </footer>
+</body>
+</html>
+<!-- Skills Section -->
+ <link rel="stylesheet" href="style.css">
+  <section class="skills">
+    <h2 style="color: #edabdd;">My Skills 📚</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <img src="laptop.jpg" alt="Laptop" class="section-img">
+        <h3 style="color: #fff;">Programming</h3>
+        <p>HTML, CSS, JavaScript, C, C++</p>
+      </div>
+      <div class="skill-card">
+        <img src="problem.webp" alt="Study Material" class="section-img">
+        <h3 style="color: #fff;">Problem Solving</h3>
+        <p>Competitive programming contests and hackathons.</p>
+      </div>
+      <div class="skill-card">
+        <img src="books.webp" alt="Books" class="section-img">
+        <h3 style="color: #fff;">Learning</h3>
+        <p>Always exploring new technologies and improving skills.</p>
+      </div>
+    </div>
+    <div class="flex">
+       <a style="color:lightpink ;text-decoration: none;" href="portfolio.html"><h5 class="nav">Home page</h5></a>
+      <a  style="color: lightpink; text-decoration: none;" href="aboutme.html"><h5 class="nav">About Me</h5></a> 
+    
+      <a style="color: lightpink; text-decoration: none;" href="myachievements.html"><h5 class="nav">My Achievements</h5></a>
+      <a style="color: lightpink; text-decoration: none;" href="contactme.html"><h5 class="nav">Contact Me</h5></a>
+    </div>
+    <script src="me.js"></script>
+  </section>
+<link rel="stylesheet" href="style.css">
+
+<!-- Achievements Section -->
+  <section class="achievements">
+    <h2 style="color: #edabdd;">My Achievements 🏆</h2>
+    <ul>
+      <li>Second prize in Technical Quiz Competition at KIT</li>
+      <li>Participated in Coding Contest at KIT</li>
+      <li>Hackathon at Hindustan College of Engineering</li>
+      <li>Srinivasa Ramanujan Mathematical Competitions 2025-26</li>
+      <li>Participated in paper presentation competition at Sri Eshwar College of Engineering</li>
+      <li>Participated in paper presentation competition at CIT</li>
+      <li>Participated in the hackathon at Hack 2 Skill [web development using dreamflow]</li>
+    </ul>
+    <div class="flex">
+       <a style="color:lightpink;text-decoration: none;" href="portfolio.html"><h5 class="nav">Home page</h5></a>
+      <a style="color: lightpink;text-decoration: none;" href="aboutme.html"><h5 class="nav">About Me</h5></a> 
+      <a style="color: lightpink;text-decoration: none;" href="myskills.html"><h5 class="nav">My Skills</h5></a>
+      
+      <a style="color: lightpink;text-decoration: none" href="contactme.html"><h5 class="nav">Contact Me</h5></a>
+    </div>
+    
+<script src="me.js"></script>
+    
+  </section>
+//portfolio
+const introText = document.getElementById("intro-text");
+
+const text = "Hello, my name is JEY J DHURGA SHALINI";
+
+
+let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    introText.textContent = text.substring(0, i + 1); //reveals the text one character at a time by updating the textContent of the introText element with a substring of the text variable that includes characters up to the current index i.
+    i++;
+    setTimeout(typeWriter, 100); 
+  }
+}
+window.onload = typeWriter;//waits tills the window gets completely loaded and then calls the typeWriter function to start the typing effect.
+
+
+//myskills
+// Select all skill cards
+document.querySelectorAll('.skill-card').forEach(card => {
+  // When mouse enters the card
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'scale(1.05)';
+    card.style.transition = 'transform 0.3s ease';
+    card.style.boxShadow = '0 4px 15px rgba(237, 171, 221, 0.6)';
+  });
+
+  // When mouse leaves the card
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'scale(1)';
+    card.style.boxShadow = 'none';
+  });
+});
+
+//myachievements
+// Select all achievement list items
+const items = document.querySelectorAll('.achievements li');
+
+// Loop through each item and apply staggered fade-in
+items.forEach((item, index) => {
+  item.style.opacity = 0; // start invisible
+  item.style.transition = 'opacity 0.6s ease'; // smooth fade
+  setTimeout(() => {
+    item.style.opacity = 1; // fade in
+  }, index * 300); // delay increases for each item
+});
+
+//contact me
+document.querySelector("form").addEventListener("submit", function(event) {
+  event.preventDefault(); // Prevent default form submission
+  
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  
+  if (!name || !email || !message) {
+    alert("All fields are required!");
+    return;
+  }
+  
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+  
+  alert("Form submitted successfully!");
+});
+<link rel="stylesheet" href="style.css">
+ <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2 style="color: #edabdd;">Contact Me 🤙</h2>
+    <p><strong>Email:</strong> kit25eceajeyjdhurgashalini@gmail.com</p>
+    <p><strong>Phone:</strong> 9566421276</p>
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name"><br>
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email"><br>
+      <label for="message">Message:</label><br>
+      <textarea id="message" rows="4" cols="40" placeholder="Write your message"></textarea><br>
+      <input type="submit" value="Send">
+    </form>
+    <div class="flex">
+       <a style="color:lightpink;text-decoration: none" href="portfolio.html"><h5 class="nav">Home page</h5></a>
+      <a style="color: lightpink;text-decoration: none" href="aboutme.html"><h5 class="nav">About Me</h5></a> 
+      <a style="color: lightpink;text-decoration: none" href="myskills.html"><h5 class="nav">My Skills</h5></a>
+      <a style="color: lightpink;text-decoration: none" href="myachievements.html"><h5 class="nav">My Achievements</h5></a>
+      
+    </div>
+    <script src="me.js"></script>
+  </section>
+<link rel="stylesheet" href="style.css">
+<!-- About Section -->
+  <section class="about">
+    <h2 style="color: #edabdd;">About Me ✉️</h2>
+    <p>👨‍💻 I am a front-end web developer who delivers clean code and pixel-perfect designs.<br>
+🎨 I specialize in creating visually appealing websites and making them more interactive with animations.<br>
+📱 With a strong focus on responsive design, I ensure that every website is accessible to all users, regardless of their device.<br>
+🌐 My goal is to provide seamless, user-friendly experiences that combine functionality with creativity.</p>
+  <h3>To know more about me , visit my Linked In page</h3>
+    <a style="color: #edabdd; text-decoration: none;" href="https://www.linkedin.com/in/jey-j-dhurga-shalini-75187937b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><u>My Linked In page</u></a>
+  <div class="flex">
+      <a style="color:lightpink;;text-decoration: none" href="portfolio.html"><h5 class="nav">Home page</h5></a>
+      <a style="color: lightpink;text-decoration: none" href="myskills.html"><h5 class="nav">My Skills</h5></a>
+      <a style="color: lightpink;text-decoration: none" href="myachievements.html"><h5 class="nav">My Achievements</h5></a>
+      <a style="color: lightpink;text-decoration: none" href="contactme.html"><h5 class="nav">Contact Me</h5></a>
+    </div>
+    <script src="me.js"></script>
+  </section>
