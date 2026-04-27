@@ -195,3 +195,235 @@ document.querySelector("form").addEventListener("submit", function(event) {
     </div>
     <script src="me.js"></script>
   </section>
+
+//css
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #121212; /* dark theme */
+  color: #eee;
+}
+
+.hero {
+  background: linear-gradient(#ff7e5f, #edabdd);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.5em;
+  margin: 10px 0;
+}
+
+.hero-content h1 span {
+  color: #fff;
+}
+
+.hero-content h2 {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.profile-pic {
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  border: 4px solid #fff;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background-color: #e63946;
+  color: #fff;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #ff7e5f;
+}
+
+section {
+  padding: 40px 20px;
+  margin: 20px;
+  border-radius: 12px;
+}
+
+.about {
+  background-color: #1e1e1e;
+}
+
+.skills {
+  background-color: #2a2a2a;
+}
+
+.skills-grid {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.skill-card {
+  background-color:  #edabdd;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  text-align: center;
+  width: 250px;
+}
+
+.section-img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.achievements {
+  background-color: #1e1e1e;
+}
+
+.contact {
+  background-color: #2a2a2a;
+}
+
+form {
+  margin-top: 20px;
+}
+
+input, textarea {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+}
+
+input[type="submit"] {
+  background-color: #e63946;
+  color: #fff;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #ff7e5f;
+}
+
+footer {
+  text-align: center;
+  padding: 80px;
+  background-color:#ee81d4;
+  color:#fff;
+  
+}
+
+.footer-text{
+  font-size: 1.2em;
+}
+
+.flex{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.nav{
+  margin-top:20px;
+  margin-left:100px;
+  color:purple;
+  
+  
+}
+
+body.dark-mode {
+  background-color: #121212; /* Dark background */
+  color: #ffffff;            /* Light text */
+}
+
+.dark-mode .hero {
+  background-color: #1e1e1e; /* Darker hero section */
+}
+
+.dark-mode .btn {
+  background-color: #333;
+  color: #fff;
+}
+.skill-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+//js
+//portfolio
+const introText = document.getElementById("intro-text");
+
+const text = "Hello, my name is JEY J DHURGA SHALINI";
+
+
+let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    introText.textContent = text.substring(0, i + 1); //reveals the text one character at a time by updating the textContent of the introText element with a substring of the text variable that includes characters up to the current index i.
+    i++;
+    setTimeout(typeWriter, 100); 
+  }
+}
+window.onload = typeWriter;//waits tills the window gets completely loaded and then calls the typeWriter function to start the typing effect.
+
+
+//myskills
+// Select all skill cards
+document.querySelectorAll('.skill-card').forEach(card => {
+  // When mouse enters the card
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'scale(1.05)';
+    card.style.transition = 'transform 0.3s ease';
+    card.style.boxShadow = '0 4px 15px rgba(237, 171, 221, 0.6)';
+  });
+
+  // When mouse leaves the card
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'scale(1)';
+    card.style.boxShadow = 'none';
+  });
+});
+
+//myachievements
+// Select all achievement list items
+const items = document.querySelectorAll('.achievements li');
+
+// Loop through each item and apply staggered fade-in
+items.forEach((item, index) => {
+  item.style.opacity = 0; // start invisible
+  item.style.transition = 'opacity 0.6s ease'; // smooth fade
+  setTimeout(() => {
+    item.style.opacity = 1; // fade in
+  }, index * 300); // delay increases for each item
+});
+
+//contact me
+document.querySelector("form").addEventListener("submit", function(event) {
+  event.preventDefault(); // Prevent default form submission
+  
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  
+  if (!name || !email || !message) {
+    alert("All fields are required!");
+    return;
+  }
+  
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+  
+  alert("Form submitted successfully!");
+});
+
+
